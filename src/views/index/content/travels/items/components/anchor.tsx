@@ -25,10 +25,12 @@ const styles = tw({
     text-base
 
     before:absolute
-    before:-inset-2
+    before:-inset-x-1
+    before:-inset-y-0.5
     before:rounded-sm
     before:bg-(--foreground)/5
     before:opacity-0
+
     motion-safe:before:duration-300
 
     hover:before:opacity-100

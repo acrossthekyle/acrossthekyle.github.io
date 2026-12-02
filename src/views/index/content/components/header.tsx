@@ -10,7 +10,7 @@ export default function Header({ children }: React.PropsWithChildren) {
 
 const styles = tw({
   container: `
-    flex flex-row-reverse items-start justify-between
+    flex flex-row-reverse items-start justify-between gap-4
     mb-6
     uppercase
     font-black

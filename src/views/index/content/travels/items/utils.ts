@@ -4,7 +4,7 @@ export function organize(travels: Travel[], filterBy: string) {
   const sorted = [...travels]
     .sort((a, b) => Number(b.year) - Number(a.year))
     .filter(travel => {
-      if (filterBy === 'all') {
+      if (filterBy === 'everything') {
         return true;
       }
 

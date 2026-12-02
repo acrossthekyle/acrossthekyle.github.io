@@ -9,7 +9,8 @@ export default function Prefix({ children }: React.PropsWithChildren) {
 const styles = tw({
   container: `
     font-normal
-    text-xs text-current/50
+    text-xs text-current/50 text-right
+    truncate
 
     sm:text-tiny
   `,

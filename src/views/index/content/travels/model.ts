@@ -1,38 +1,28 @@
 'use client';
 
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export function useModel() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [filterBy, setFilterBy] = useState<string>(() => {
-    return searchParams.get('filter') || 'all';
-  });
+  const [filterBy, setFilterBy] = useState('everything');
 
-  const handleOnFilter = (value: string) => {
-    setFilterBy(value);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setFilterBy(searchParams.get('filter') || 'everything');
+  }, [pathname, searchParams]);
 
-    const params = new URLSearchParams(searchParams.toString());
-
-    if (value === 'all') {
-      params.delete('filter');
-    } else {
-      params.set('filter', value);
-    }
-
-    const query = params.toString();
-    const path = query ? `${pathname}?${query}` : pathname;
-
-    router.push(path, {
+  const handleOnReset = () => {
+    router.push('/', {
       scroll: false,
     });
   };
 
   return {
     filterBy,
-    handleOnFilter,
+    handleOnReset,
   };
 }

@@ -32,9 +32,9 @@ export default function Items({ filterBy, travels }: Props) {
                     country={travel.country}
                     region={travel.region}
                   />
-                  <ItemListItemCategory>{travel.category}</ItemListItemCategory>
                   <ItemListItemIcon />
                 </ItemListItemAnchor>
+                <ItemListItemCategory value={travel.category} />
               </li>
             ))}
           </ItemList>
