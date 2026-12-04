@@ -24,8 +24,8 @@ export default function Timeline({ timeline }: Props) {
   return (
     <article aria-label="timeline" className={styles.container} id="timeline">
       <List>
-        {timeline.map((point, index) => (
-          <ListItem key={index}>
+        {timeline.map((point) => (
+          <ListItem key={`${point.label}-${point.title}`}>
             <ListItemLabel>{point.label}</ListItemLabel>
             <ListItemContent>
               <ListItemContentTitle value={title(point.title)}>

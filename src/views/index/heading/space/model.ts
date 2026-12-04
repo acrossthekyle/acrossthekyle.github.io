@@ -6,7 +6,6 @@ export function useModel() {
   const [date, setDate] = useState<Date | null>(null);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDate(new Date());
 
     const timer = setInterval(() => {

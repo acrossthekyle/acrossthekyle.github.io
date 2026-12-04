@@ -22,18 +22,22 @@ type Props = {
   trail?: Trail[];
 };
 
+function Fit({
+  center,
+  landmarks,
+  trail,
+}: Props) {
+  useModel(center, trail, landmarks);
+
+  return null;
+};
+
 export default function Leaflet({
   center,
   landmarks,
   trail,
 }: Props) {
   const { resolvedTheme } = useTheme();
-
-  function Fit() {
-    useModel(center, trail, landmarks);
-
-    return null;
-  };
 
   return (
     <MapContainer
@@ -58,18 +62,19 @@ export default function Leaflet({
         noWrap={true}
         url={`https://{s}.basemaps.cartocdn.com/${resolvedTheme}_nolabels/{z}/{x}/{y}{r}.png?key=cb1_2bqa_1_f831d7c3d90199580464a9de`}
       />
-      {(landmarks || []).map((landmark, index) => (
-        <Landmark key={index} landmark={landmark} />
+      {(landmarks || []).map((landmark) => (
+        <Landmark key={landmark.coordinates} landmark={landmark} />
       ))}
       {(trail || []).map((chunk, index) => (
         <Polyline
           className={styles.route}
+          // eslint-disable-next-line @eslint-react/no-array-index-key
           key={index}
           // @ts-expect-error - format is correct
           positions={chunk.map(segment => segment.coordinates)}
         />
       ))}
-      <Fit />
+      <Fit center={center} landmarks={landmarks} trail={trail} />
     </MapContainer>
   );
 };

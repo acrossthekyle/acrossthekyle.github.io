@@ -11,7 +11,6 @@ export function useModel() {
   const [filterBy, setFilterBy] = useState('everything');
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFilterBy(searchParams.get('filter') || 'everything');
   }, [pathname, searchParams]);
 

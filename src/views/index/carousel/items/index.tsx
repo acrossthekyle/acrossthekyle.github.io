@@ -17,7 +17,7 @@ export default function Items({ current }: Props) {
   return (
     <Container>
       {IMAGES.map((image, index) => (
-        <li key={index}>
+        <li key={image.src}>
           <Item isActive={current === index}>
             <ItemImage src={image.src} />
             <ItemCaption>

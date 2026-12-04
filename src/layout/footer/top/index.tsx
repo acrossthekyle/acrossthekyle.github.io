@@ -2,10 +2,14 @@
 
 import tw from '@/styles';
 
-import { useModel } from './model';
-
 export default function Top() {
-  const { handleOnClick } = useModel();
+  const handleOnClick = () => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'smooth',
+    });
+  };
 
   return (
     <button

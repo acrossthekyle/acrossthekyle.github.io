@@ -74,6 +74,6 @@ export function useModel(
     }
 
     fitToCoordinates(center);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps
   }, [map]);
 }
