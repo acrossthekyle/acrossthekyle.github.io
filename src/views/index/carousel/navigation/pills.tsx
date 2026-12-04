@@ -32,8 +32,10 @@ export default function Pills({ current, onClick, total }: Props) {
 
 const styles = tw({
   container: `
-    absolute bottom-4 left-0 right-0 z-2
+    absolute bottom-12 left-0 right-0 z-2
     flex justify-center
+
+    sm:bottom-4
   `,
   cta: `
     p-2

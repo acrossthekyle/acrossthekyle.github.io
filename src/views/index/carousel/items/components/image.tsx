@@ -14,7 +14,7 @@ export default function Image({ src }: Props) {
 const styles = tw({
   image: `
     grayscale
-    mask-t-from-80% mask-t-to-100%
+    mask-y-from-80% mask-y-to-100%
 
     sm:mask-none
   `,

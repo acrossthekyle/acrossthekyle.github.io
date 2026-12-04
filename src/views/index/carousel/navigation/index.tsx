@@ -1,31 +1,28 @@
 'use client';
 
-import Auto from './auto';
-import { useModel } from './model';
 import Navigate from './navigate';
 import Pills from './pills';
 
 type Props = {
   current: number;
-  onChange: (value: number) => void;
+  onChange: (index: number) => void;
+  onNext: () => void;
+  onPrevious: () => void;
   total: number;
 };
 
-export default function Navigation({ current, onChange, total }: Props) {
-  const {
-    canAutoPlay,
-    handleOnAuto,
-    handleOnNext,
-    handleOnPill,
-    handleOnPrevious,
-  } = useModel(current, onChange, total);
-
+export default function Navigation({
+  current,
+  onChange,
+  onNext,
+  onPrevious,
+  total,
+}: Props) {
   return (
     <nav aria-label="supplementary navigation">
-      <Navigate isPrevious onClick={handleOnPrevious} />
-      <Auto canAutoPlay={canAutoPlay} onClick={handleOnAuto} />
-      <Pills current={current} onClick={handleOnPill} total={total} />
-      <Navigate onClick={handleOnNext} />
+      <Navigate isPrevious onClick={onPrevious} />
+      <Pills current={current} onClick={onChange} total={total} />
+      <Navigate onClick={onNext} />
     </nav>
   );
 };

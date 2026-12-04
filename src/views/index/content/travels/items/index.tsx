@@ -14,10 +14,11 @@ import { organize } from './utils';
 
 type Props = {
   filterBy: string;
+  onFilter: (value: string) => void;
   travels: Travel[];
 };
 
-export default function Items({ filterBy, travels }: Props) {
+export default function Items({ filterBy, onFilter, travels }: Props) {
   return (
     <ul>
       {organize(travels, filterBy).map((item) => (
@@ -34,7 +35,10 @@ export default function Items({ filterBy, travels }: Props) {
                   />
                   <ItemListItemIcon />
                 </ItemListItemAnchor>
-                <ItemListItemCategory value={travel.category} />
+                <ItemListItemCategory
+                  onFilter={onFilter}
+                  value={travel.category}
+                />
               </li>
             ))}
           </ItemList>

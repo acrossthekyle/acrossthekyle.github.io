@@ -23,6 +23,7 @@ export default function View({ data }: Props) {
       <main>
         <article className={styles.container}>
           <Heading
+            hasLandmarks={data.landmarks !== undefined}
             hasTimeline={data.timeline !== undefined}
             travel={data.travel}
           />

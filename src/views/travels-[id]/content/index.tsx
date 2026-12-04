@@ -17,7 +17,7 @@ export default function Content({
   timeline,
 }: Props) {
   return (
-    <section aria-label="content" className={styles.container}>
+    <section aria-label="content" className={styles.container} id="content">
       <Overview notes={travel.notes} />
       <Timeline timeline={timeline} />
       <Gallery images={images} />

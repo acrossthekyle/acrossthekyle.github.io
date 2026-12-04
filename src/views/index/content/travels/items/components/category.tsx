@@ -1,25 +1,28 @@
-import Link from 'next/link';
+'use client';
 
 import tw from '@/styles';
 
 type Props = {
+  onFilter: (value: string) => void;
   value: string;
 };
 
-export default function Category({ value }: Props) {
+export default function Category({ onFilter, value }: Props) {
   return (
-    <Link
+    <button
       className={styles.container}
-      href={`/?filter=${value.toLowerCase()}`}
+      onClick={() => onFilter(value.toLowerCase())}
+      type="button"
     >
       {value}
-    </Link>
+    </button>
   );
 };
 
 const styles = tw({
   container: `
     w-fit
+    mt-1
     py-1 px-2
     capitalize
     border border-current/22.5

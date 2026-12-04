@@ -12,7 +12,7 @@
     "e2e:start": "next build && next start",
     "test": "jest",
     "prepare": "husky",
-    "reboot": "npm run data && npm run dev"
+    "check": "npm run lint && npm run build"
   },
   "dependencies": {
     "leaflet": "1.9.4",
@@ -23,7 +23,8 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-focus-lock": "^2.13.7",
-    "react-leaflet": "5.0.0"
+    "react-leaflet": "5.0.0",
+    "react-swipeable": "^7.0.2"
   },
   "devDependencies": {
     "@date-fns/tz": "1.4.1",

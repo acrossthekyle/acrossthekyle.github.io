@@ -15,10 +15,12 @@ export default function Figure({
 
 const styles = tw({
   figure: (isActive: boolean) => tw(`
-    absolute inset-0
+    absolute inset-y-0.5 inset-x-0
 
     motion-safe:duration-300
 
     ${isActive ? 'opacity-100 z-1' : 'opacity-0 z-0'}
+
+    sm:inset-0
   `),
 });

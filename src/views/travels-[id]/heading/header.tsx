@@ -4,14 +4,15 @@ import type { Data } from '@/types';
 import Jump from './jump';
 
 type Props = {
+  hasLandmarks: boolean;
   hasTimeline: boolean;
   travel: Data;
 };
 
-export default function Header({ hasTimeline, travel }: Props) {
+export default function Header({ hasLandmarks, hasTimeline, travel }: Props) {
   return (
     <h1 className={styles.container}>
-      <Jump hasTimeline={hasTimeline} />
+      <Jump hasLandmarks={hasLandmarks} hasTimeline={hasTimeline} />
       <span className={styles.eyebrow}>
         {travel.region} <span aria-hidden="true">&mdash;</span> {travel.country}
       </span>

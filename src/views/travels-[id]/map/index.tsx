@@ -19,7 +19,7 @@ type Props = {
 
 export default function Map({ landmarks, trail, travel }: Props) {
   return (
-    <section aria-label="map" className={styles.container}>
+    <section aria-label="map" className={styles.container} id="landmarks">
       <Plugin center={travel.coordinates} landmarks={landmarks} trail={trail} />
       {!landmarks && !trail && <Coordinates value={travel.coordinates} />}
     </section>

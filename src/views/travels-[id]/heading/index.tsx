@@ -5,14 +5,19 @@ import Header from './header';
 import Navigation from './navigation';
 
 type Props = {
+  hasLandmarks: boolean;
   hasTimeline: boolean;
   travel: Data;
 };
 
-export default function Heading({ hasTimeline, travel }: Props) {
+export default function Heading({ hasLandmarks, hasTimeline, travel }: Props) {
   return (
     <header className={styles.container}>
-      <Header hasTimeline={hasTimeline} travel={travel} />
+      <Header
+        hasLandmarks={hasLandmarks}
+        hasTimeline={hasTimeline}
+        travel={travel}
+      />
       <Navigation travel={travel} />
     </header>
   );

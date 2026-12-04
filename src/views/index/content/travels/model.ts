@@ -15,6 +15,10 @@ export function useModel() {
     setFilterBy(searchParams.get('filter') || 'everything');
   }, [pathname, searchParams]);
 
+  const handleOnFilter = (value: string) => {
+    setFilterBy(value);
+  };
+
   const handleOnReset = () => {
     router.push('/', {
       scroll: false,
@@ -23,6 +27,7 @@ export function useModel() {
 
   return {
     filterBy,
+    handleOnFilter,
     handleOnReset,
   };
 }

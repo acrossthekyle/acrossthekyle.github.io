@@ -20,7 +20,7 @@ type Props = {
 };
 
 export default function Travels({ travels }: Props) {
-  const { filterBy, handleOnReset } = useModel();
+  const { filterBy, handleOnFilter, handleOnReset } = useModel();
 
   return (
     <>
@@ -29,7 +29,11 @@ export default function Travels({ travels }: Props) {
           <Prefix>Wanderings / Summits</Prefix>
           Travels
         </Header>
-        <Items filterBy={filterBy} travels={travels} />
+        <Items
+          filterBy={filterBy}
+          onFilter={handleOnFilter}
+          travels={travels}
+        />
       </Article>
       {filterBy !== 'everything' && (
         <button
@@ -53,7 +57,7 @@ const styles = tw({
     border-y border-current/12.5
   `,
   filtering: `
-    fixed left-2 bottom-2 right-2 z-30
+    fixed left-2 bottom-4 z-30
     flex items-center justify-between gap-2
     px-3 py-2
     text-tiny
@@ -64,8 +68,15 @@ const styles = tw({
     bg-(--background)
     shadow-xl/50
 
-    sm:left-auto
+    motion-safe:duration-300
+
+    hover:border-current/27.5
+
+    sm:left-6
+    sm:bottom-6
     sm:text-xtiny
+    lg:left-1/2
+    lg:-translate-x-1/2
   `,
   prefix: `
     text-current/75

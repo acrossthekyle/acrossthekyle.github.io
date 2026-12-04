@@ -8,7 +8,7 @@ export default function Caption({ children }: React.PropsWithChildren) {
 
 const styles = tw({
   container: `
-    absolute top-24 left-6 z-2
+    absolute top-16 left-6 z-2
     flex flex-col
     text-xs text-white
 

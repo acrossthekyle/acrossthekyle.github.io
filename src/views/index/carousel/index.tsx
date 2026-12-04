@@ -1,22 +1,33 @@
 'use client';
 
-import { useState } from 'react';
-
 import tw from '@/styles';
 
 import { IMAGES } from './constants';
 import Items from './items';
+import { useModel } from './model';
 import Navigation from './navigation';
 
 export default function Carousel() {
-  const [current, setCurrent] = useState(0);
+  const {
+    current,
+    handleOnChange,
+    handleOnNext,
+    handleOnPrevious,
+    swipeable,
+  } = useModel();
 
   return (
-    <section aria-label="image carousel" className={styles.container}>
+    <section
+      aria-label="image carousel"
+      className={styles.container}
+      {...swipeable}
+    >
       <Items current={current} />
       <Navigation
         current={current}
-        onChange={setCurrent}
+        onChange={handleOnChange}
+        onNext={handleOnNext}
+        onPrevious={handleOnPrevious}
         total={IMAGES.length}
       />
     </section>

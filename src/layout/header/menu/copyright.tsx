@@ -10,6 +10,7 @@ export default function Copyright() {
 
 const styles = tw({
   container: `
+    pb-2
     text-xs text-center
     font-light
 

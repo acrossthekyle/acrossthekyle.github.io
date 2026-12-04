@@ -7,11 +7,12 @@ import tw from '@/styles';
 import { useModel } from './model';
 
 type Props = {
+  hasLandmarks: boolean;
   hasTimeline: boolean;
 };
 
-export default function Jump({ hasTimeline }: Props) {
-  const { handleOnSelect } = useModel();
+export default function Jump({ hasLandmarks, hasTimeline }: Props) {
+  const { handleOnSelect, value } = useModel();
 
   return (
     <nav aria-label="supplementary navigation" className={styles.container}>
@@ -19,9 +20,10 @@ export default function Jump({ hasTimeline }: Props) {
         className={styles.select}
         name="jump-to"
         onChange={handleOnSelect}
-        value=""
+        value={value}
       >
-        <option value="">Jump to...</option>
+        <option value="">Beginning</option>
+        {hasLandmarks && <option value="landmarks">Map</option>}
         <option value="overview">Overview</option>
         {hasTimeline && <option value="timeline">Timeline</option>}
         <option value="snapshots">Gallery</option>
@@ -45,6 +47,8 @@ const styles = tw({
     motion-safe:duration-300
 
     group-hover:bg-(--foreground)/5
+
+    lg:hidden
   `,
   icon: `
     absolute top-1/2 right-2 z-2
@@ -73,7 +77,7 @@ const styles = tw({
     rounded-full
     w-full
     pl-3 pr-4
-    text-base
+    !text-base
     cursor-pointer
   `,
 });
