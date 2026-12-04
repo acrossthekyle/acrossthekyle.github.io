@@ -19,6 +19,8 @@ export function useModel() {
   };
 
   const handleOnReset = () => {
+    setFilterBy('everything');
+
     router.push('/', {
       scroll: false,
     });
